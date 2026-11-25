@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Мои задачи</h2>
+<a href="{% url 'tasks:create' %}">Создать задачу</a>
+
+<div>
+    <a href="?status=">Все</a> |
+    <a href="?status=todo">Новые</a> |
+    <a href="?status=in_progress">В работе</a> |
+    <a href="?status=done">Выполненные</a>
+</div>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            <a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a>
+            - {{ task.get_status_display }} ({{ task.created_at|date:"d.m.Y H:i" }})
+        </li>
+    {% empty %}
+        <li>У вас пока нет задач</li>
+    {% endfor %}
+</ul>
+
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}">Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}">Вперед</a>
+    {% endif %}
+</div>
+{% endblock %}

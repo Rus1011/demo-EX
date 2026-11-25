@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="task-form-container">
+    {% if object %}
+        <h2>Редактирование задачи: {{ object.title }}</h2>
+    {% else %}
+        <h2>Создание новой задачи</h2>
+    {% endif %}
+
+    <form method="post" class="task-form">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if object %}Сохранить изменения{% else %}Создать задачу{% endif %}
+            </button>
+            <a href="{% url 'tasks:list' %}" class="btn btn-cancel">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
